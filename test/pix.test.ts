@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { crc16, decodificarPix, encontrarPix, montarPix } from '../src/core/pix';
-import { detectarNaPosicao } from '../src/core/detectar';
+import { detectarNaPosicao, detectarTodos } from '../src/core/detectar';
 
 // Exemplo do Manual de Padrões para Iniciação do Pix (BCB).
 const EXEMPLO_BCB =
@@ -92,4 +92,23 @@ test('detectarNaPosicao: só dígitos aparecem apenas se válidos', () => {
 
 test('detectarNaPosicao: fora do documento retorna nada', () => {
   assert.equal(detectarNaPosicao('cpf: "529.982.247-25"   ', 0), undefined);
+});
+
+test('detectarTodos: acha tudo na linha, com status de validade', () => {
+  const linha = `cpf=529.982.247-25 errado=529.982.247-24 cnpj=12ABC34501DE35 ts=17000000001 pix=${EXEMPLO_BCB}`;
+  const achados = detectarTodos(linha).map((a) => `${a.tipo}:${a.valido}`);
+  assert.deepEqual(achados, ['cpf:true', 'cpf:false', 'cnpj:true', 'pix:true']);
+});
+
+test('detectarTodos: CPF/CNPJ dentro do Pix não viram achados separados', () => {
+  const pixComCpf = montarPix({ chave: '52998224725', nome: 'Fulano', cidade: 'Recife' });
+  const achados = detectarTodos(`"${pixComCpf}"`);
+  assert.equal(achados.length, 1);
+  assert.equal(achados[0].tipo, 'pix');
+});
+
+test('detectarTodos: Pix com CRC errado vem marcado como inválido', () => {
+  const [achado] = detectarTodos(EXEMPLO_BCB.slice(0, -4) + 'FFFF');
+  assert.equal(achado.tipo, 'pix');
+  assert.equal(achado.valido, false);
 });

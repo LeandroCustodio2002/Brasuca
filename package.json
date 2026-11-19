@@ -98,6 +98,11 @@
           "default": true,
           "description": "Mostrar informações ao passar o mouse sobre CPF, CNPJ e Pix copia-e-cola."
         },
+        "brasuca.destaque.habilitado": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar uma etiqueta depois de cada CPF, CNPJ e Pix reconhecido (ex.: CPF ✓, Pix · R$ 10,00 ✓) e sublinhar em vermelho os inválidos. As etiquetas também seguem a configuração editor.inlayHints.enabled."
+        },
         "brasuca.gerar.formatado": {
           "type": "boolean",
           "default": true,

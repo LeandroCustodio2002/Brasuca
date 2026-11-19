@@ -10,10 +10,12 @@ import {
 } from './core/cnpj';
 import { decodificarPix, PixDecodificado } from './core/pix';
 import { Achado, detectarNaPosicao } from './core/detectar';
+import { registrarDestaque } from './destaque';
 
 const CMD_COPIAR = 'brasuca.copiar';
 
 export function activate(context: vscode.ExtensionContext): void {
+  registrarDestaque(context, CMD_COPIAR);
   context.subscriptions.push(
     vscode.languages.registerHoverProvider([{ scheme: 'file' }, { scheme: 'untitled' }], {
       provideHover(document, position) {

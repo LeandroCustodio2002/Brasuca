@@ -1,6 +1,6 @@
 import { validarCpf } from './cpf';
 import { validarCnpj } from './cnpj';
-import { encontrarPix } from './pix';
+import { decodificarPix, encontrarPix } from './pix';
 
 export type TipoDocumento = 'cpf' | 'cnpj' | 'pix';
 
@@ -9,11 +9,13 @@ export interface Achado {
   inicio: number;
   fim: number;
   texto: string;
+  /** Dígito verificador (CPF/CNPJ) ou CRC (Pix) confere. */
+  valido: boolean;
 }
 
 /**
- * Padrões formatados aparecem no hover mesmo se inválidos (para avisar que estão errados).
- * Padrões só com dígitos aparecem apenas se forem válidos, para não poluir o hover de
+ * Padrões formatados são detectados mesmo se inválidos (para avisar que estão errados).
+ * Padrões só com dígitos são detectados apenas se forem válidos, para não marcar
  * qualquer número de 11 ou 14 dígitos (telefones, timestamps, IDs…).
  */
 const PADROES: { tipo: 'cpf' | 'cnpj'; regex: RegExp; soSeValido: boolean }[] = [
@@ -23,23 +25,32 @@ const PADROES: { tipo: 'cpf' | 'cnpj'; regex: RegExp; soSeValido: boolean }[] = 
   { tipo: 'cpf', regex: /(?<![0-9A-Za-z])\d{11}(?![0-9A-Za-z])/g, soSeValido: true },
 ];
 
-export function detectarNaPosicao(linha: string, posicao: number): Achado | undefined {
+/** Tudo o que o Brasuca reconhece numa linha, sem sobreposição, em ordem de posição. */
+export function detectarTodos(linha: string): Achado[] {
+  const achados: Achado[] = [];
+  const sobrepoe = (inicio: number, fim: number) =>
+    achados.some((a) => inicio < a.fim && fim > a.inicio);
+
   // Pix primeiro: um payload Pix contém trechos que pareceriam CPF/CNPJ.
   for (const pix of encontrarPix(linha)) {
-    if (posicao >= pix.inicio && posicao <= pix.fim) {
-      return { tipo: 'pix', inicio: pix.inicio, fim: pix.fim, texto: pix.payload };
-    }
+    const decodificado = decodificarPix(pix.payload);
+    if (!decodificado) continue;
+    achados.push({ tipo: 'pix', inicio: pix.inicio, fim: pix.fim, texto: pix.payload, valido: decodificado.crcValido });
   }
 
   for (const { tipo, regex, soSeValido } of PADROES) {
     for (const m of linha.matchAll(regex)) {
       const inicio = m.index!;
       const fim = inicio + m[0].length;
-      if (posicao < inicio || posicao > fim) continue;
+      if (sobrepoe(inicio, fim)) continue;
       const valido = tipo === 'cpf' ? validarCpf(m[0]) : validarCnpj(m[0]);
       if (soSeValido && !valido) continue;
-      return { tipo, inicio, fim, texto: m[0] };
+      achados.push({ tipo, inicio, fim, texto: m[0], valido });
     }
   }
-  return undefined;
+  return achados.sort((a, b) => a.inicio - b.inicio);
+}
+
+export function detectarNaPosicao(linha: string, posicao: number): Achado | undefined {
+  return detectarTodos(linha).find((a) => posicao >= a.inicio && posicao <= a.fim);
 }
