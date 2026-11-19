@@ -1,0 +1,122 @@
+{
+  "name": "brasuca",
+  "displayName": "Brasuca — CPF, CNPJ, Pix e Boleto",
+  "description": "Valide, formate e gere CPF e CNPJ (inclusive o novo CNPJ alfanumérico) e decodifique Pix copia-e-cola direto no editor.",
+  "version": "0.1.0",
+  "publisher": "brasuca",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "cpf",
+    "cnpj",
+    "cnpj alfanumerico",
+    "pix",
+    "br code",
+    "boleto",
+    "brasil",
+    "brazil",
+    "gerador",
+    "validador"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "brasuca.gerarCpf",
+        "title": "Gerar CPF válido",
+        "category": "Brasuca"
+      },
+      {
+        "command": "brasuca.gerarCnpj",
+        "title": "Gerar CNPJ válido",
+        "category": "Brasuca"
+      },
+      {
+        "command": "brasuca.gerarCnpjAlfanumerico",
+        "title": "Gerar CNPJ alfanumérico válido",
+        "category": "Brasuca"
+      },
+      {
+        "command": "brasuca.alternarFormatacao",
+        "title": "Formatar / remover formatação do CPF ou CNPJ selecionado",
+        "category": "Brasuca"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "brasuca.alternarFormatacao",
+          "when": "editorHasSelection"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "brasuca.menu",
+          "group": "9_brasuca"
+        }
+      ],
+      "brasuca.menu": [
+        {
+          "command": "brasuca.gerarCpf",
+          "group": "1_gerar@1"
+        },
+        {
+          "command": "brasuca.gerarCnpj",
+          "group": "1_gerar@2"
+        },
+        {
+          "command": "brasuca.gerarCnpjAlfanumerico",
+          "group": "1_gerar@3"
+        },
+        {
+          "command": "brasuca.alternarFormatacao",
+          "group": "2_formatar@1",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "brasuca.menu",
+        "label": "Brasuca"
+      }
+    ],
+    "configuration": {
+      "title": "Brasuca",
+      "properties": {
+        "brasuca.hover.habilitado": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar informações ao passar o mouse sobre CPF, CNPJ e Pix copia-e-cola."
+        },
+        "brasuca.gerar.formatado": {
+          "type": "boolean",
+          "default": true,
+          "description": "Inserir documentos gerados já formatados (123.456.789-09) em vez de só dígitos."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "tsc -p . && node --test \"out/test/**/*.test.js\"",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}
