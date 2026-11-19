@@ -1,7 +1,7 @@
 {
   "name": "brasuca",
-  "displayName": "Brasuca — CPF, CNPJ, Pix e Boleto",
-  "description": "Valide, formate e gere CPF e CNPJ (inclusive o novo CNPJ alfanumérico) e decodifique Pix copia-e-cola direto no editor.",
+  "displayName": "Brasuca — CPF, CNPJ, Pix e Telefone",
+  "description": "Valide, formate e gere CPF e CNPJ (inclusive o novo CNPJ alfanumérico), decodifique Pix copia-e-cola e identifique o estado de telefones pelo DDD, direto no editor.",
   "version": "0.1.0",
   "publisher": "brasuca",
   "license": "MIT",
@@ -23,6 +23,8 @@
     "cnpj alfanumerico",
     "pix",
     "br code",
+    "telefone",
+    "ddd",
     "boleto",
     "brasil",
     "brazil",
@@ -117,6 +119,16 @@
         }
       },
       {
+        "id": "brasuca.telefone",
+        "description": "Cor da etiqueta de telefone.",
+        "defaults": {
+          "dark": "charts.blue",
+          "light": "charts.blue",
+          "highContrast": "charts.blue",
+          "highContrastLight": "charts.blue"
+        }
+      },
+      {
         "id": "brasuca.invalido",
         "description": "Cor da etiqueta e do sublinhado de CPF, CNPJ ou Pix inválido.",
         "defaults": {
@@ -133,12 +145,12 @@
         "brasuca.hover.habilitado": {
           "type": "boolean",
           "default": true,
-          "description": "Mostrar informações ao passar o mouse sobre CPF, CNPJ e Pix copia-e-cola."
+          "description": "Mostrar informações ao passar o mouse sobre CPF, CNPJ, Pix copia-e-cola e telefone."
         },
         "brasuca.destaque.habilitado": {
           "type": "boolean",
           "default": true,
-          "description": "Mostrar uma etiqueta colorida depois de cada CPF, CNPJ e Pix reconhecido (ex.: CPF ✓, Pix · R$ 10,00 ✓) e sublinhar os inválidos. As cores seguem o tema e podem ser trocadas em workbench.colorCustomizations (brasuca.valido, brasuca.pix, brasuca.invalido)."
+          "description": "Mostrar uma etiqueta colorida depois de cada CPF, CNPJ, Pix e telefone reconhecido (ex.: CPF ✓, Pix · R$ 10,00 ✓) e sublinhar os inválidos. As cores seguem o tema e podem ser trocadas em workbench.colorCustomizations (brasuca.valido, brasuca.pix, brasuca.telefone, brasuca.invalido)."
         },
         "brasuca.gerar.formatado": {
           "type": "boolean",

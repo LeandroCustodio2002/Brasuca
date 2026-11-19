@@ -1,6 +1,6 @@
 # Brasuca 🇧🇷
 
-**CPF, CNPJ (inclusive o novo alfanumérico) e Pix direto no seu editor.** Funciona no VS Code, no Cursor e em qualquer editor baseado no VS Code.
+**CPF, CNPJ (inclusive o novo alfanumérico), Pix e telefone direto no seu editor.** Funciona no VS Code, no Cursor e em qualquer editor baseado no VS Code.
 
 <!-- TODO: GIF de 5 segundos mostrando o hover de um Pix e a geração de CNPJ alfanumérico -->
 
@@ -24,6 +24,13 @@ Decodifica o BR Code e mostra:
 | Estático ou dinâmico | URL da cobrança, se houver |
 | **CRC** | ✅ válido ou ❌ inválido, com um link para copiar o payload corrigido |
 
+### Telefones com a bandeira do estado
+O DDD vira estado e região: `(11) 91234-5678` ganha a bandeira de São Paulo e a etiqueta `Cel · SP`.
+
+- Reconhece `(11) 91234-5678`, `11 91234-5678`, `+55 11 91234-5678`, `+5511912345678` e `91234-5678` (sem DDD).
+- Diz se é **celular ou fixo** e marca **DDD inexistente** em vermelho.
+- No hover: bandeira, estado, região do DDD, cópia formatada ou no padrão `+55…` e um link para **abrir no WhatsApp**.
+
 ### Gere dados de teste válidos
 Pela paleta (`Ctrl/Cmd+Shift+P` → "Brasuca") ou pelo menu do botão direito:
 
@@ -39,9 +46,12 @@ Com vários cursores, cada um recebe um documento diferente.
 | Configuração | Padrão | O que faz |
 |---|---|---|
 | `brasuca.hover.habilitado` | `true` | Liga ou desliga o hover |
+| `brasuca.destaque.habilitado` | `true` | Liga ou desliga as etiquetas coloridas e as bandeiras |
 | `brasuca.gerar.formatado` | `true` | Gera `123.456.789-09` em vez de `12345678909` |
 
-Números de 11 ou 14 dígitos **sem máscara** só ganham hover quando são CPF ou CNPJ válidos, para não poluir timestamps, telefones e IDs.
+Números de 11 ou 14 dígitos **sem máscara** só são reconhecidos quando são CPF ou CNPJ válidos, para não poluir timestamps e IDs. Telefone só com dígitos precisa do `+55` para ser reconhecido.
+
+As cores das etiquetas seguem o tema e podem ser trocadas em `workbench.colorCustomizations` (`brasuca.valido`, `brasuca.pix`, `brasuca.telefone`, `brasuca.invalido`).
 
 ## Privacidade
 
@@ -59,11 +69,11 @@ Aperte **F5** no VS Code ou no Cursor para abrir uma janela com a extensão carr
 ## Roadmap
 
 - [ ] Boleto (linha digitável → banco, valor e vencimento)
-- [ ] CEP, placa Mercosul, telefone
+- [ ] CEP e placa Mercosul
 - [ ] Gerar Pix copia-e-cola de teste
 
 Gostou? Deixe uma ⭐ no repositório. Isso ajuda muito!
 
 ## Licença
 
-MIT
+MIT. As bandeiras dos estados vêm do Wikimedia Commons (veja `bandeiras/FONTE.md`).

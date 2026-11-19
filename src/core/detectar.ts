@@ -1,16 +1,18 @@
 import { validarCpf } from './cpf';
 import { validarCnpj } from './cnpj';
 import { decodificarPix, encontrarPix } from './pix';
+import { encontrarTelefones, InfoTelefone } from './telefone';
 
-export type TipoDocumento = 'cpf' | 'cnpj' | 'pix';
+export type TipoDocumento = 'cpf' | 'cnpj' | 'pix' | 'telefone';
 
 export interface Achado {
   tipo: TipoDocumento;
   inicio: number;
   fim: number;
   texto: string;
-  /** Dígito verificador (CPF/CNPJ) ou CRC (Pix) confere. */
+  /** Dígito verificador (CPF/CNPJ), CRC (Pix) ou DDD (telefone) confere. */
   valido: boolean;
+  telefone?: InfoTelefone;
 }
 
 /**
@@ -47,6 +49,12 @@ export function detectarTodos(linha: string): Achado[] {
       if (soSeValido && !valido) continue;
       achados.push({ tipo, inicio, fim, texto: m[0], valido });
     }
+  }
+
+  // Telefones por último: CPF/CNPJ formatados têm prioridade.
+  for (const t of encontrarTelefones(linha)) {
+    if (sobrepoe(t.inicio, t.fim)) continue;
+    achados.push({ tipo: 'telefone', inicio: t.inicio, fim: t.fim, texto: t.texto, valido: t.info.dddValido, telefone: t.info });
   }
   return achados.sort((a, b) => a.inicio - b.inicio);
 }

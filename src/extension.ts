@@ -11,10 +11,13 @@ import {
 import { decodificarPix, PixDecodificado } from './core/pix';
 import { Achado, detectarNaPosicao } from './core/detectar';
 import { registrarDestaque } from './destaque';
+import { e164, formatarTelefone, InfoTelefone } from './core/telefone';
 
 const CMD_COPIAR = 'brasuca.copiar';
+let raizExtensao: vscode.Uri;
 
 export function activate(context: vscode.ExtensionContext): void {
+  raizExtensao = context.extensionUri;
   registrarDestaque(context);
   context.subscriptions.push(
     vscode.languages.registerHoverProvider([{ scheme: 'file' }, { scheme: 'untitled' }], {
@@ -137,6 +140,8 @@ function montarHover(achado: Achado): vscode.MarkdownString | undefined {
       const pix = decodificarPix(achado.texto);
       return pix ? hoverPix(pix) : undefined;
     }
+    case 'telefone':
+      return hoverTelefone(achado.telefone!);
   }
 }
 
@@ -196,5 +201,28 @@ function hoverPix(pix: PixDecodificado): vscode.MarkdownString {
     const corrigido = pix.payload.slice(0, -4) + pix.crcCalculado;
     md.appendMarkdown(`\n${linkCopiar('Copiar com CRC corrigido', corrigido)}`);
   }
+  return md;
+}
+
+function hoverTelefone(t: InfoTelefone): vscode.MarkdownString {
+  const md = novoMarkdown();
+  const tipo = t.celular ? 'Celular' : 'Fixo';
+  if (!t.dddValido) {
+    md.appendMarkdown(`**Brasuca · Telefone** — ❌ DDD ${t.ddd} não existe\n\n`);
+    return md;
+  }
+  md.appendMarkdown(`**Brasuca · ${tipo}**\n\n`);
+  if (t.uf) {
+    const bandeira = vscode.Uri.joinPath(raizExtensao, 'bandeiras', `${t.uf.toLowerCase()}.png`);
+    md.appendMarkdown(`![Bandeira de ${t.estado}](${bandeira.toString()}|height=32)\n\n`);
+    md.appendMarkdown(`**DDD ${t.ddd}** · ${t.estado} (${t.uf})  \n${t.regiao}\n\n`);
+  } else {
+    md.appendMarkdown('Sem DDD: não dá para saber o estado.\n\n');
+  }
+  const links = [linkCopiar('Copiar formatado', formatarTelefone(t))];
+  const internacional = e164(t);
+  if (internacional) links.push(linkCopiar('Copiar +55…', internacional));
+  if (internacional && t.celular) links.push(`[Abrir no WhatsApp](https://wa.me/${internacional.slice(1)})`);
+  md.appendMarkdown(links.join(' · '));
   return md;
 }
