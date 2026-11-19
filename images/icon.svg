@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00B04A"/>
+      <stop offset="1" stop-color="#008A3A"/>
+    </linearGradient>
+    <linearGradient id="losango" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE635"/>
+      <stop offset="1" stop-color="#FFCC00"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#fundo)"/>
+  <polygon points="128,40 226,128 128,216 30,128" fill="url(#losango)"/>
+  <circle cx="128" cy="128" r="60" fill="#002776"/>
+  <text x="128" y="128" text-anchor="middle" dominant-baseline="central"
+        font-family="Menlo, monospace" font-weight="bold" font-size="54" fill="#FFFFFF">{ }</text>
+</svg>
