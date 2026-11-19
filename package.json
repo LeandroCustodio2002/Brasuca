@@ -90,6 +90,38 @@
         "label": "Brasuca"
       }
     ],
+    "colors": [
+      {
+        "id": "brasuca.valido",
+        "description": "Cor da etiqueta de CPF/CNPJ válido.",
+        "defaults": {
+          "dark": "testing.iconPassed",
+          "light": "testing.iconPassed",
+          "highContrast": "testing.iconPassed",
+          "highContrastLight": "testing.iconPassed"
+        }
+      },
+      {
+        "id": "brasuca.pix",
+        "description": "Cor da etiqueta de Pix válido.",
+        "defaults": {
+          "dark": "#32BCAD",
+          "light": "#16827A",
+          "highContrast": "#5FE3D6",
+          "highContrastLight": "#0B5F59"
+        }
+      },
+      {
+        "id": "brasuca.invalido",
+        "description": "Cor da etiqueta e do sublinhado de CPF, CNPJ ou Pix inválido.",
+        "defaults": {
+          "dark": "editorError.foreground",
+          "light": "editorError.foreground",
+          "highContrast": "editorError.foreground",
+          "highContrastLight": "editorError.foreground"
+        }
+      }
+    ],
     "configuration": {
       "title": "Brasuca",
       "properties": {
@@ -101,7 +133,7 @@
         "brasuca.destaque.habilitado": {
           "type": "boolean",
           "default": true,
-          "description": "Mostrar uma etiqueta depois de cada CPF, CNPJ e Pix reconhecido (ex.: CPF ✓, Pix · R$ 10,00 ✓) e sublinhar em vermelho os inválidos. As etiquetas também seguem a configuração editor.inlayHints.enabled."
+          "description": "Mostrar uma etiqueta colorida depois de cada CPF, CNPJ e Pix reconhecido (ex.: CPF ✓, Pix · R$ 10,00 ✓) e sublinhar os inválidos. As cores seguem o tema e podem ser trocadas em workbench.colorCustomizations (brasuca.valido, brasuca.pix, brasuca.invalido)."
         },
         "brasuca.gerar.formatado": {
           "type": "boolean",
