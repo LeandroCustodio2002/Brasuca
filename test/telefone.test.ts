@@ -92,3 +92,15 @@ test('detectarTodos: telefone convive com CPF e não invade CPF/CNPJ', () => {
     ['cpf', 'telefone', 'cnpj'],
   );
 });
+
+test('gerarCelular: sempre um celular válido, com DDD real, que o detector reconhece', async () => {
+  const { gerarCelular } = await import('../src/core/telefone');
+  for (let i = 0; i < 500; i++) {
+    const t = gerarCelular();
+    assert.ok(t.dddValido && t.celular && t.uf);
+    const formatado = formatarTelefone(t);
+    const [achado] = encontrarTelefones(formatado);
+    assert.equal(achado?.texto, formatado);
+    assert.equal(achado.info.uf, t.uf);
+  }
+});

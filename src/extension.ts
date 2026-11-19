@@ -11,7 +11,7 @@ import {
 import { decodificarPix, PixDecodificado } from './core/pix';
 import { Achado, detectarNaPosicao } from './core/detectar';
 import { registrarDestaque } from './destaque';
-import { e164, formatarTelefone, InfoTelefone } from './core/telefone';
+import { e164, formatarTelefone, gerarCelular, InfoTelefone } from './core/telefone';
 
 const CMD_COPIAR = 'brasuca.copiar';
 let raizExtensao: vscode.Uri;
@@ -54,6 +54,13 @@ export function activate(context: vscode.ExtensionContext): void {
       inserirEmCadaCursor(() => {
         const cnpj = gerarCnpj({ alfanumerico: true });
         return formatado() ? formatarCnpj(cnpj) : cnpj;
+      }),
+    ),
+
+    vscode.commands.registerCommand('brasuca.gerarCelular', () =>
+      inserirEmCadaCursor(() => {
+        const t = gerarCelular();
+        return formatado() ? formatarTelefone(t) : e164(t)!;
       }),
     ),
 

@@ -53,6 +53,11 @@
         "category": "Brasuca"
       },
       {
+        "command": "brasuca.gerarCelular",
+        "title": "Gerar celular (DDD aleatório)",
+        "category": "Brasuca"
+      },
+      {
         "command": "brasuca.alternarFormatacao",
         "title": "Formatar / remover formatação do CPF ou CNPJ selecionado",
         "category": "Brasuca"
@@ -83,6 +88,10 @@
         {
           "command": "brasuca.gerarCnpjAlfanumerico",
           "group": "1_gerar@3"
+        },
+        {
+          "command": "brasuca.gerarCelular",
+          "group": "1_gerar@4"
         },
         {
           "command": "brasuca.alternarFormatacao",

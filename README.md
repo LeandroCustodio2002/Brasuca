@@ -37,6 +37,7 @@ Pela paleta (`Ctrl/Cmd+Shift+P` → "Brasuca") ou pelo menu do botão direito:
 - **Gerar CPF válido**
 - **Gerar CNPJ válido**
 - **Gerar CNPJ alfanumérico válido**
+- **Gerar celular** com DDD real aleatório (`+55 (85) 91234-5678`)
 - **Formatar / remover formatação** do CPF ou CNPJ selecionado
 
 Com vários cursores, cada um recebe um documento diferente.

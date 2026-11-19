@@ -150,3 +150,11 @@ export function encontrarTelefones(linha: string): TelefoneEncontrado[] {
   }
   return achados.sort((a, b) => a.inicio - b.inicio);
 }
+
+/** Gera um celular com DDD real escolhido ao acaso (ex.: DDD 85, 9xxxx-xxxx). */
+export function gerarCelular(aleatorio: () => number = Math.random): InfoTelefone {
+  const ddds = Object.keys(DDDS);
+  const ddd = ddds[Math.floor(aleatorio() * ddds.length)];
+  const resto = Array.from({ length: 8 }, () => Math.floor(aleatorio() * 10)).join('');
+  return analisarTelefone(ddd, `9${resto}`);
+}
