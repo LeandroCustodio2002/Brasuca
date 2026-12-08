@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Descrição e palavras-chave revisadas para facilitar encontrar a extensão no Marketplace e no Open VSX.
+
 ## 0.1.0
 
 - Telefones: DDD vira estado e região, com a bandeira do estado na etiqueta e no hover; celular x fixo; DDD inexistente em vermelho; link para o WhatsApp.
